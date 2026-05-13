@@ -13,9 +13,9 @@ export async function getLandingPageBySlug(slug: string): Promise<LandingPageDat
     slug: page.slug,
     title: page.title,
     description: page.description,
-    colors: page.colors as ThemeColors,
-    content: page.content as PageContent,
-    pwaSettings: page.pwaSettings as PwaSettings,
+    colors: page.colors as unknown as ThemeColors,
+    content: page.content as unknown as PageContent,
+    pwaSettings: page.pwaSettings as unknown as PwaSettings,
     contactWhatsApp: page.contactWhatsApp,
   };
 }
