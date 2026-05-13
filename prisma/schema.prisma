@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model LandingPage {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String
+  colors          Json
+  content         Json
+  pwaSettings     Json
+  contactWhatsApp String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("landing_pages")
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String   @default("")
+  message   String   @default("")
+  slug      String
+  source    String   @default("form")
+  createdAt DateTime @default(now())
+
+  @@index([slug])
+  @@map("leads")
+}
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  slug      String
+  event     String
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([slug, event])
+  @@map("analytics_events")
+}
